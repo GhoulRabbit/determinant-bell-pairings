@@ -1,0 +1,661 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\inj}{\mathrm{inj}}
+\newcommand{\Wg}{\mathrm{Wg}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fid}{\mathcal P}
+\hypersetup{pdftitle={Bell pairings and tensor powers of the determinant},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Bell pairings and tensor powers\\ of the determinant\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+For the normalized Slater determinant on four or five parties, the optimal squared product overlap on $n$ copies equals $d^{-d\lfloor n/2\rfloor}(d!)^{-(n\bmod 2)}$, where $d$ is the number of parties. Thus pairing the copies accounts for the entire gain over independent tests. We determine all maximizers for three, four and five parties. In even degree each party must use the same perfect matching of the copies into maximally entangled pairs, with the same vectors up to phase. In odd degree a single unpaired copy carries an orthonormal basis. A signed fourth moment estimate on the unitary group and a weighted polynomial bound give the two norm formulas. A separate argument with repeated contractions proves the classification in every dimension in which the pairing formula holds. For all three cases we also show that, in the presence of an arbitrary auxiliary tensor, the normalized norms become constant along each parity after a number of steps independent of the auxiliary dimensions.
+
+\section{Product overlap with joint access to the copies}
+
+Four laboratories each hold a four-level system. On one copy of the completely antisymmetric state, the best product test consists of four orthogonal vectors. With two copies available, each laboratory can instead test for a maximally entangled pair between its own two systems. This raises the success probability from $1/576$ to $1/256$. A laboratory with many copies could use a genuinely multipartite vector, and the four laboratories could even choose different patterns of dependence. We will show that equality rules out both possibilities.
+
+Let $V=\C^d$ with its usual inner product, linear in the second variable, and let $\eps_d$ denote the determinant of $d$ columns in $V$. Write
+\[
+ E_n=\eps_d^{\otimes n},\qquad
+ t_n=\norm{E_n}_{\inj},\qquad
+ b_d=\frac{d!}{d^{d/2}} .
+\]
+Tensor products of multilinear forms are always grouped by argument. Thus $E_n$ has $d$ arguments in $V^{\otimes n}$, and its norm is the largest absolute value on a tuple of unit vectors. We call the $n$ factors inside one argument \emph{sites}. Put $E_0=1$ with the usual scalar convention and $t_0=1$. A Bell vector on two sites is
+\[
+ \omega_U=d^{-1/2}\sum_{a,b} U_{ab} e_a\otimes e_b,\qquad U\in\U(d).
+\]
+Its defining property is that each one-site density matrix is $I/d$.
+
+\begin{theorem}\label{main}
+For $d=3,4,5$ and every $n\ge1$,
+\[
+                         t_n=b_d^{\lfloor n/2\rfloor}.
+\]
+For even $n$, all maximizing tuples consist, up to separate phases, of the same vector in every argument. This vector is a tensor product of Bell vectors on a perfect matching of the sites. For odd $n$, use such a common product on $n-1$ sites and any orthonormal basis, one vector per argument, at the remaining site. These lists are exhaustive.
+\end{theorem}
+
+The norm formula for $d=3$ is due to Wang \cite{wang}. The formulas for four and five parties, the description of equality, and the uniform stabilization below are the contributions here. In particular, the classification specifies the entire optimizing tuple. It is stronger than the existence of a symmetric maximizer.
+
+Let $\ket{\Delta_d}$ be the unit vector with coefficients $\eps_d/\sqrt{d!}$. The geometric measure $G$ is minus the base-two logarithm of the largest squared product overlap. Denote by $E_R$ the relative entropy of entanglement against fully separable states and by $R_L$ the base-two logarithm of one plus the generalized robustness. All three use the original $d$ laboratories as the parties after grouping.
+
+\begin{corollary}\label{ent}
+For $d=3,4,5$ the three quantities on $\Delta_d^{\otimes n}$ coincide and equal
+\[
+       \lfloor n/2\rfloor\,d\log_2 d
+       +(n\bmod 2)\log_2(d!).
+\]
+In particular, all three regularized quantities are $4$ bits for $\Delta_4$ and $(5/2)\log_2 5$ bits for $\Delta_5$.
+\end{corollary}
+
+\begin{proof}
+The overlap is $t_n^2/(d!)^n$. Turning a product vector into a test bra conjugates its entries and preserves the characterization in Theorem~\ref{main}. For completeness let $p$ be the overlap and $P$ the pure target projector. Every separable $\sigma$ satisfies $\tr(P\sigma)\le p$. Jensen's inequality for the logarithm gives $D(P\Vert\sigma)\ge-\log_2 p$, and $P\le c\sigma$ forces $c\ge1/p$. The least such $c$ over separable states is one plus the generalized robustness.
+
+Twirl a maximizing product projector independently at every site by the same unitary in all laboratories. This preserves separability and the overlap. The line of the target is the full subspace transforming by the product of the determinant characters. Indeed on each site this character occurs exactly on the top exterior power. Thus the twirled state has the target as eigenvector with eigenvalue $p$, attaining both bounds.
+\end{proof}
+
+Zhu, Chen and Hayashi \cite[Proposition~19 and open problem (iv)]{zch} asked for these regularizations for normalized antisymmetric projectors. Corollary~\ref{ent} gives the four-particle and five-particle cases with as many orbitals as particles. In each case the projector has rank one. A two-particle antisymmetric projector on $\C^4\otimes\C^4$ has rank six and poses a different optimization.
+
+\begin{theorem}\label{stab}
+Let $B$ be any complex $d$-linear form on arbitrary finite-dimensional Hilbert spaces, which may differ from one another. For $d=3,4,5$ and $r\in\{0,1\}$ the sequence
+\[
+       b_d^{-m}\norm{B\otimes E_{2m+r}}_{\inj},\qquad m\ge0,
+\]
+is nondecreasing and constant for $m\ge M_d$, with
+\[
+ M_3=768,\qquad M_4=17\,280,\qquad M_5=240\,000\,000.
+\]
+\end{theorem}
+
+These sufficient bounds are uniform in $B$ and are likely far from optimal. The two eventual values may differ, as is seen by taking $B=\eps_d$.
+
+We give the argument in three parts. A two-site test from the unitary group turns a gain over pairing into a constraint on every two-site marginal. The cubic construction of Wang \cite{wang} motivates this test. We obtain its first two integral identities by differentiation, in every dimension. The fourth moment requires a signed estimate in which the terms of opposite cycle types enter together. For five parties we change the test polynomial so that moments through degree four still suffice. A direct measurement argument then bounds the number of exceptional partners of each site. Finally we prove rigidity by joining two maximizing vectors, without assuming that two-site independence implies global independence.
+
+\section{Removing two sites}
+
+We work for now in any dimension $d\ge3$. For a nonzero symmetric $d$-linear form $A$ on a complex Hilbert space $K$, put
+\[
+                    S=A\otimes\eps_d\otimes\eps_d .
+\]
+Both $A$ and $S$ attain their norms on diagonal tuples. In fact every maximizing tuple of a nonzero symmetric form of degree at least three on a complex Hilbert space is collinear \cite[Theorem~1.1]{cr}. Write $S(x)$ for $S(x,\ldots,x)$. Choose a unit vector $x$ and its phase so that
+\[
+ S(x)=\norm S_{\inj},\qquad
+ R=\frac{S(x)}{b_d\norm A_{\inj}}\ge1 .
+\]
+The inequality follows by testing $S$ on the product of an optimizer for $A$ and $\omega_I$, since $E_2(\omega_I,\ldots,\omega_I)=b_d$.
+
+Both distinguished sites of $x$ have density matrix $I/d$. For a traceless Hermitian $D$ act by $e^{tD}$ at one of them. By the determinant identity the value of $S$ stays fixed for all real $t$. The norm of the new vector has a minimum at zero, giving zero expectation against every such $D$. This proves the claim at either site.
+
+Expand $x=\sum_{i,j}x_{ij}\otimes e_i\otimes e_j$, with $x_{ij}\in K$, and regard $M_d(\C)$ as a Hilbert space with the unnormalized Hilbert--Schmidt norm. Set
+\begin{equation}\label{L}
+ L(Z)=\sqrt d\sum_{i,j} Z_{ij}x_{ij},\qquad
+ G=L^*L,\qquad H=G-I/d .
+\end{equation}
+Here the identity in $H$ acts on $d^2$ coordinates. In the chosen basis $G$ is $d$ times the transpose of the two-site density matrix. In particular $\tr_1G=\tr_2G=I$ and the partial traces of $H$ vanish. For Haar probability measure on $\U(d)$ define
+\[
+ Y(U)=\ip U{HU},\quad X(U)=\norm{L(U)}^2=1+Y(U),
+\]
+\[
+ P(Z)=\frac{A(L(Z),\ldots,L(Z))}{\norm A_{\inj}},
+ \quad p(U)=\frac{P(U)}{\det U}.
+\]
+The expression $HU$ means the action of a $d^2$ by $d^2$ matrix on the vector of entries of $U$. We write $s=\tr H^2$ and $v=\E Y^2$.
+
+\begin{lemma}\label{cal}
+One has
+\[
+ \E Y=0,\quad v=\frac{s}{d^2-1},\quad
+ \E p=R,\quad \E(pY)=R(d-1)v,\quad |p|^2\le X^d .
+\]
+Consequently
+\begin{equation}\label{projection}
+ R^2\big(1+(d-1)^2v\big)\le \E X^d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first two formulas follow from the first and second Haar moments, also given in Section~\ref{mom}. Integrating $U^{\otimes d}\overline{\det U}$ gives the orthogonal projection onto the determinant line, whose entries are $\eps_d(i_1,\ldots,i_d)\eps_d(j_1,\ldots,j_d)/d!$. Contracting these entries gives $\E p=R$. The same integration identity holds for every choice of the coefficient vector $x$, without normalization or optimality, with right side $S(x)/(b_d\norm A_{\inj})$.
+
+We prove the mixed moment by differentiating this last identity. The complex derivative of $S$ at $x$ satisfies
+\[
+                  DS(x)[h]=d S(x)\ip{x}{h}.
+\]
+Indeed the derivative is bounded by $d\norm S_{\inj}\norm h$ and attains its norm on $x$. Vary $L$ to $L+tLH$. The variation $h$ of $x$ has coefficients $LH(e_{ij})/\sqrt d$, where $e_{ij}$ is a matrix unit. Hence $\ip{x}{h}=\tr(GH)/d=s/d$, and
+\begin{equation}\label{deriv}
+                \E\frac{DP(U)[HU]}{\det U}=Rs .
+\end{equation}
+
+Here is a unitary integration by parts that evaluates the same integral. By the vanishing of both partial traces, the map $Z\mapsto HZ$ is a sum of maps $Z\mapsto D Z F$ with $D,F$ traceless. Work first with one summand. Let $C=U^{-1}D U$ and $V_{ij}$ be the right differentiation $U\mapsto U\exp(t e_{ij})$ at $t=0$ on holomorphic functions on the invertible matrices. Its integral vanishes by Haar invariance for skew-Hermitian directions and then by complex linearity for the matrix units. Since $V_{ij}C=[C,e_{ij}]$,
+\[
+ \sum_{i,j} V_{ij}(CF)_{ij}
+ =\tr C\,\tr F-d\tr(CF)=-d\tr(CF).
+\]
+Apply the integral identity to $(CF)_{ij}P(U)/\det U$ and sum. The derivatives of $P$ combine into $DP(U)[DUF]$. The reciprocal determinant contributes $-\tr(CF)p(U)$. It follows that
+\[
+           \E\frac{DP(U)[DUF]}{\det U}=(d+1)\E[p(U)\tr(CF)].
+\]
+On the unitary group $\tr(CF)=\ip U{DUF}$. Summing and using \eqref{deriv} proves the mixed moment.
+
+The norm bound on $A$ gives the pointwise estimate. For $v>0$ project $p$ in complex $L^2$ onto the two orthonormal functions $1,Y/\sqrt v$. Their squared coefficients sum to the left side of \eqref{projection}. For $v=0$ the constant function suffices.
+\end{proof}
+
+\begin{corollary}\label{gap}
+In each fixed dimension $d\ge3$ there is $\eta_d>0$ such that $s=0$ or $s\ge\eta_d$. When $s=0$, one has $R=1$, and $L(U)$ is a unit maximizing vector for $A$ for every $U\in\U(d)$.
+\end{corollary}
+
+\begin{proof}
+One has $|Y|\le d\sqrt{s}$, so for $k\ge3$,
+$|\E Y^k|\le(d\sqrt s)^{k-2}v$. In \eqref{projection} the coefficient of $v$ on the left is at least $(d-1)^2$, whereas on the right it is $\binom d2+o(1)$ as $s\downarrow0$. Their difference tends to $(d-1)(d-2)/2>0$. This excludes all sufficiently small positive $s$. When $s=0$, $X=1$ identically and $1\le R=\E p$ with $|p|\le1$. Continuity gives $p=1$ everywhere.
+\end{proof}
+
+The next step enlarges this neighborhood of the maximally mixed state. Its size will allow us to find a pair to which the equality argument applies even if there are many sites and an auxiliary space of arbitrary dimension.
+
+\section{A signed estimate for the fourth moment}\label{mom}
+
+Let $G\ge0$ have both partial traces $I$. Continue to write $H=G-I/d$ and let $J=H^\Gamma$, with $\Gamma$ the transpose on the second coordinate. All operator norms in this section are on $\C^d\otimes\C^d$ unless indicated otherwise.
+
+\begin{proposition}\label{strict}
+Suppose $d\in\{3,4\}$ and
+\[
+            \max\{\norm H_{\op},\norm J_{\op}\}\le a,\qquad a=19/24 .
+\]
+If $s>0$, then
+\[
+                      \E(1+Y)^d<1+(d-1)^2 v .
+\]
+Consequently a maximizing vector as in Section~2 satisfying these spectral bounds has $G=I/d$.
+\end{proposition}
+
+We give details of the moments so that the signs and contractions in the fourth-order estimate can be checked directly. Use a real singular value decomposition on the two spaces of traceless Hermitian matrices, with the trace inner product, to write
+\[
+ H=\sum_\ell c_\ell A_\ell\otimes B_\ell,\qquad
+ \tr(A_iA_j)=\tr(B_iB_j)=\delta_{ij},\qquad c_\ell\ge0 .
+\]
+Both systems are orthonormal on their respective spaces. The sums may omit zero singular values. We have $\sum c_\ell^2=s$ and $c_\ell\le1$. Indeed for a nonzero singular value,
+\[
+ c_\ell=\tr G(A_\ell\otimes B_\ell)
+ \le\big(\tr G(A_\ell^2\otimes I)\tr G(I\otimes B_\ell^2)\big)^{1/2}=1.
+\]
+
+For a permutation $\pi$ of $k$ letters define
+\[
+ T_\pi(A_{\ell_1},\ldots,A_{\ell_k})=
+     \prod_{(i_1\ldots i_r)\text{ cycle of }\pi}
+               \tr(A_{\ell_{i_1}}\cdots A_{\ell_{i_r}}).
+\]
+Let $C_{\pi,\sigma}$ be the sum over $\ell_1,\ldots,\ell_k$ of
+\[
+ c_{\ell_1}\cdots c_{\ell_k}\,
+ T_\pi(A_{\ell_1},\ldots,A_{\ell_k})\,
+ T_\sigma(B_{\ell_1},\ldots,B_{\ell_k}).
+\]
+The unitary integration formula \cite[Corollary~2.4]{cs} for $k\le d$ gives
+\begin{equation}\label{wg}
+      (d^2-1)\E Y^k
+       =\sum_{\pi,\sigma\in S_k} w(\pi^{-1}\sigma) C_{\pi,\sigma},
+       \qquad w=(d^2-1)\Wg_d .
+\end{equation}
+Here row and column indices of the unbarred entries of $U$ are paired with the barred entries by the two permutations. Tracing these indices around their cycles gives exactly the displayed convention. A fixed point in either permutation kills the term. In degree one the mean is $\tr H/d=0$. In degree two only the two equal transpositions survive, with $w(1)=1$ and contraction $s$, proving the variance formula.
+
+In degree three there are two cycles. Equal cycles give $\tr H^3$ and inverse cycles give $\tr J^3$, because transposition reverses the order in the trace on the second leg. Thus
+\begin{equation}\label{third}
+ (d^2-1)\E Y^3=
+ \frac{2(d^2-2)}{d(d^2-4)}\tr H^3+
+ \frac{4}{d(d^2-4)}\tr J^3 .
+\end{equation}
+For $d=3$ the coefficients sum to $6/5$. Since $\tr J^2=s$, the hypotheses imply
+$\E Y^3\le(6a/5)v=(19/20)v$. This proves Proposition~\ref{strict} in dimension three.
+
+\subsection{The contractions for four letters}
+
+Set $d=4$. There are three fixed-point-free pair partitions and six four-cycles. Write $P$ for the first type and $C$ for the second. The normalized weights, ordered by cycle type, are
+\[
+\begin{array}{c|rrrrr}
+ \text{type}&1111&211&22&31&4\\\hline
+ 1344\,w&134&-48&22&29&-20 .
+\end{array}
+\]
+For instance these five integers can be checked by the identity
+$\sum_{\rho\in S_4}4^{\#\operatorname{cycles}(\pi^{-1}\rho)}
+ w(\rho^{-1}\sigma)=15\,\delta_{\pi,\sigma}$.
+Write
+\[
+ D_A=\tr_2 H^2=\sum c_i^2 A_i^2,\quad
+ m_A=\tr D_A^2,\quad
+ n_A=\sum_{i,j}c_i^2c_j^2\tr(A_i A_j A_i A_j)
+\]
+and define $D_B,m_B,n_B$ by exchanging the letters. Put
+\[
+ u=\tr H^4,\qquad z=\tr J^4,\qquad
+ h=\tr\!\left[H^2(J^2)^\Gamma\right],\qquad e=\sum c_i^4 .
+\]
+The following table includes the multiplicity in the last column. The second column specifies the cycle type used in \eqref{wg}.
+\begin{center}
+\begin{tabular}{ccrcr}
+\hline
+$(\pi,\sigma)$ & type & number & contraction & total weight\\
+\hline
+$P,P$ & $1111$ & 3 & $s^2$ & $67/224$\\
+$P,P$ & $22$   & 6 & $e$   & $11/112$\\
+$C,C$ & $1111$ & 6 & $u$   & $67/112$\\
+$C,C$ & $22$   & 6 & $z$   & $11/112$\\
+$C,C$ & $31$   & 24 & $h$  & $29/56$\\
+$C,P$ & $211$  & 12 & $m_A$ & $-3/7$\\
+$C,P$ & $4$    & 6 & $n_A$ & $-5/56$\\
+$P,C$ & $211$  & 12 & $m_B$ & $-3/7$\\
+$P,C$ & $4$    & 6 & $n_B$ & $-5/56$\\
+\hline
+\end{tabular}
+\end{center}
+
+Here is a derivation. Two different pair partitions force all four labels equal by orthonormality. Equal pair partitions leave two independent labels. Fix the first cycle to be $(1234)$. It has one equal and one inverse partner. The other four partners are conjugate under rotations of this cycle, and $(1243)$ gives
+\[
+ \sum_{i,j,k,l} c_i c_j c_k c_l
+   \tr(A_i A_j A_k A_l)\tr(B_i B_j B_l B_k)=h .
+\]
+Indeed $(J^2)^\Gamma$ reverses the order of the two $B$ factors in the second half of the product. Finally two of the three pair partitions match adjacent positions of the cycle. They yield $m_A$ when the cycle acts on the $A$ factors. The third joins opposite positions and yields $n_A$. Interchanging the factors gives the last two rows. This accounts for all $81$ pairs.
+
+\subsection{Keeping the negative contribution}
+
+Cauchy--Schwarz gives
+\[
+ |h|\le\sqrt{uz},\qquad |n_A|\le m_A,\qquad |n_B|\le m_B .
+\]
+For the first inequality use invariance of the Hilbert--Schmidt norm under $\Gamma$. For the second apply
+$|\tr (A_iA_j)^2|\le\tr(A_i^2 A_j^2)$ before summing. Also $m_A,m_B\ge s^2/4$ since $D_A,D_B$ are positive matrices of size four and trace $s$. The last four rows of the table therefore contribute at most
+\[
+ -\left(\frac37-\frac5{56}\right)(m_A+m_B)\le-\frac{19}{112}s^2.
+\]
+Since $e\le s$ and $u,z\le a^2s$, summing the remaining rows gives
+\begin{equation}\label{fourth}
+           \frac{\E Y^4}{v}\le
+              \frac{11}{112}+\frac{17}{14}a^2+\frac{29}{224}s
+              \qquad(s>0).
+\end{equation}
+
+The last term grows with $s$. To compensate, use the zero trace of $H$ and $J$ in the third moment. For either matrix $K$ and every real $t$,
+\[
+ 0\le\tr\big[(a I-K)(K+t I)^2\big]
+       =a s-\tr K^3-2ts+16at^2 .
+\]
+Taking $t=s/(16a)$ here and substituting in \eqref{third} gives
+\[
+                \frac{\E Y^3}{v}\le\frac23\left(a-\frac{s}{16a}\right).
+\]
+Together with \eqref{fourth} this yields the strict inequality needed for the fourth power,
+\begin{align}
+ \frac{4\E Y^3+\E Y^4}{v}
+ &\le \frac{8a}{3}+\frac{11}{112}+\frac{17a^2}{14}
+       +\left(\frac{29}{224}-\frac1{6a}\right)s \notag\\
+ &=\frac{23953}{8064}-\frac{345}{4256}s<3 .\label{slack}
+\end{align}
+The expansion of $\E(1+Y)^4$ now proves Proposition~\ref{strict}.
+
+\subsection{A weighted test for five parties}
+
+For $d=5$ an example explains the change of test. On $\C^5\otimes\C^5$ take $G=\sum_{i=1}^5\ket{ii}\bra{ii}$. It has both partial traces $I$ and $G/5$ is separable. Here $X=\sum_i |U_{ii}|^2$ and $v=1/6$, but
+\[
+                \E X^5=\frac{11311}{3024}>\frac{11}{3}=1+16v.
+\]
+Thus the numerical comparison in Proposition~\ref{strict} would already fail on this diagonal example. To verify the fifth moment, expand $X^5$. For each $\pi,\sigma\in S_5$ the five diagonal indices are constant on every orbit of the subgroup generated by $\pi,\sigma$. Its contribution is therefore $5^{\#\mathrm{orbits}}\Wg_5(\pi^{-1}\sigma)$. In order of types
+$11111,2111,221,311,32,41,5$ the orbit sums and weights are
+\[
+\begin{array}{r|rrrrrrr}
+ \text{sum}&15120&50400&27000&43200&16800&32400&14400\\
+ 1814400\,\Wg_5&1015&-299&115&160&-74&-101&70
+\end{array}
+\]
+and their scalar product with the indicated scaling gives the value above.
+
+We can avoid an upper bound on the fifth moment. The mixed moment from Lemma~\ref{cal} lets us choose a linear test against $p$. Its sign change will matter. We first prepare slightly sharper bounds on moments three and four.
+
+\begin{proposition}\label{fifth}
+Let $d=5$ and $\delta=1/2000$. If $G,G^\Gamma$ in Section~2 have spectra in $[-\delta,1+\delta]$, then $G=I/d$.
+\end{proposition}
+
+\begin{proof}
+Suppose $s>0$. Set
+\[
+ a=4/5+\delta,\qquad b=1/5+\delta,\qquad r=a-\frac{s}{25a}.
+\]
+Both $H,J$ have spectrum in $[-b,a]$ and $s=\tr G^2-1\le5(1+\delta)-1<5$. The same shifted-square estimate as in dimension four, with $25$ in place of $16$, gives $\tr K^3\le rs$ for $K=H,J$. Multiplying $(a-\lambda)(\lambda+b)\ge0$ by $\lambda^2$ and summing over the eigenvalues yields
+\[
+          \tr K^4\le\big((a-b)r+ab\big)s .
+\]
+By \eqref{third} we have $\E Y^3/v\le 10r/21$.
+
+The trace contractions of the table are unchanged. For $d=5$ the weights are
+\[
+\begin{array}{c|rrrrr}
+ \text{type}&1111&211&22&31&4\\\hline
+ 8400\,w&431&-105&31&47&-25 .
+\end{array}
+\]
+We refine the estimate for $n_A$. The diagonal terms $i=j$ in its definition have positive sign. Using the old lower bound for $i\ne j$ gives
+\[
+ n_A\ge -m_A+2\sum_i c_i^4\tr A_i^4
+                \ge -m_A+\frac{2e}{5}.
+\]
+Here $\tr A_i^2=1$ and Cauchy--Schwarz gives $\tr A_i^4\ge1/5$. The same estimate holds for $B$. Thus the last four rows, after multiplication by $8400$, contribute at most
+\[
+      -1110(m_A+m_B)-120e\le-444s^2-120e .
+\]
+The first two rows give $1293s^2+186e$. The three cycle-cycle rows together give at most $(2586+186+1128)((a-b)r+ab)s$. Since $e\le s$, this proves
+\begin{equation}\label{fivemom}
+ \frac{\E Y^4}{v}\le
+         \frac{849s+66+3900((a-b)r+ab)}{8400}.
+\end{equation}
+Dropping the $120e$ improvement would lose more than the final margin of the following test.
+
+For every real $y\ge-1$ we claim
+\begin{align}
+ |1000+3389y|(1+y)^{5/2}
+ &\le Q(y),\label{major}\\
+ Q(y)&=1000+5889y+11032y^2+5426y^3+1483y^4.\notag
+\end{align}
+We verify this polynomial bound just below. By Lemma~\ref{cal},
+\begin{align*}
+ R(1000+13556v)
+    &=\E[(1000+3389Y)p]\\
+    &\le\E Q(Y)\\
+    &=1000+v\left(11032+5426\,\frac{\E Y^3}{v}
+                            +1483\,\frac{\E Y^4}{v}\right).
+\end{align*}
+The quantity in parentheses is at most
+\[
+     11032+\frac{54260}{21}r+
+        \frac{1483}{8400}\big(849s+66+3900((a-b)r+ab)\big).
+\]
+This is affine in $s$. At $s=0$ and $s=5$ its values are both strictly below $13554$ by direct substitution. Since $v>0$ and $R\ge1$, we have a contradiction.
+\end{proof}
+
+\par\nopagebreak
+\begin{proof}[Proof of \eqref{major}]
+An identity in one variable is
+\[
+ Q(z^2-1)-(1000+3389(z^2-1))z^5=(z-1)^2 W(z),
+\]
+where
+\[
+ W(z)=1483z^6-423z^5-2835z^4-2858z^3+771z^2+4400z+2200 .
+\]
+It suffices to prove positivity of $W$ on the real line and then substitute both signs of $\sqrt{1+y}$. On $[-39/50,71/50]$ use the substitution
+$z=(-39+71t)/(50+50t)$ with $t\ge0$. All seven coefficients of $(50+50t)^6W(z)$ are positive. On the two outside intervals expand $50^6 W((-39-t)/50)$ and $50^6 W((71+t)/50)$ for $t\ge0$. In each expansion all coefficients from degree two upward are positive and the constant, linear and quadratic terms together form a strictly positive quadratic.
+
+For an integer check, the three polynomials just used have the following coefficients, in order of increasing powers. The first column handles the middle interval.
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+middle & left & right\\\hline
+1057218913 & 1057218913 & 135595193693\\
+362533383758 & $-3238091548$ & $-123458600552$\\
+557730565029595 & 45944938545 & 203940642345\\
+453503634419060 & 1332693040 & 7179368760\\
+2537617930583495 & 30871395 & 97541295\\
+14394017222878 & 368172 & 610608\\
+135595193693 & 1483 & 1483\\
+\hline
+\end{tabular}
+\end{center}
+In the last two columns the square of the second entry is less than four times the product of the first and third. This verifies the assertion about the quadratics and completes the proof.
+\end{proof}
+
+\section{A finite bound on exceptional partners}
+
+In this section the separable approximants retain a specified marginal. This will allow control of both spectra in Proposition~\ref{strict} using one Hilbert--Schmidt error.
+
+\begin{lemma}\label{measurement}
+Let $R,B_1,\ldots,B_N$ be $d$-dimensional systems in an arbitrary joint state. There are separable states $\sigma_j$ on $R B_j$ with the actual marginals on $R$ and on $B_j$, satisfying
+\[
+      \sum_{j=1}^N\norm{\rho_{R B_j}-\sigma_j}_{\HS}^2
+       \le (d+1)(1-\tr\rho_R^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Measure $B_1,\ldots,B_N$ successively in independent Haar-random orthonormal bases, retaining the bases and outcomes. At a fixed history just before site $j$, write $\theta$ for the conditional joint state of $R B_j$, $\alpha,\gamma$ for its two marginals and $D=\theta-\alpha\otimes\gamma$. For a unit vector $b$ in the next basis set
+\[
+ q_b=\bra b\gamma\ket b,\qquad D_b=(I\otimes\bra b)D(I\otimes\ket b).
+\]
+The new state on $R$ is $\alpha_b=\alpha+D_b/q_b$ if $q_b>0$. If $q_b=0$, positivity gives $D_b=0$ and that outcome is omitted. For this basis the conditional increase of mean purity is
+\[
+   \sum_b q_b\tr\alpha_b^2-\tr\alpha^2
+     =\sum_{b:q_b>0}\frac{\tr D_b^2}{q_b}
+     \ \ge\sum_b \tr D_b^2 .
+\]
+Since $\tr_{B_j}D=0$, averaging the last expression over the basis gives $\tr D^2/(d+1)$. Indeed for a Haar unit vector the second moment of its projector is $(I+F)/(d(d+1))$ with $F$ the swap. The identity term gives the square of the partial trace and the swap term gives $\tr D^2$, with $d$ equal contributions from the basis.
+
+Define $\sigma_j$ to be the history average of $\alpha\otimes\gamma$. The average of $\theta$ is the original marginal since measurements of earlier sites with forgotten outcomes leave it unchanged. The claimed marginals follow, and convexity of squared Hilbert--Schmidt norm bounds the squared error by the history average of $\tr D^2$. Sum the increases of mean purity and use the upper bound one on the final purity.
+\end{proof}
+
+\begin{proposition}\label{partners}
+Let $d\in\{3,4,5\}$. Let $C$ be a nonzero symmetric $d$-linear form and $N$ an even positive integer. Let $x$ be any diagonal maximizer of $C\otimes E_N$ on the unit sphere. Among the other $N-1$ determinant sites, each fixed determinant site has at most $L_d$ partners with a joint state different from $I/d^2$, where
+\[
+                L_3=1536,\qquad L_4=34\,560,\qquad L_5=480\,000\,000 .
+\]
+\end{proposition}
+
+\begin{proof}
+All one-site states on determinant sites are $I/d$, by the filtering argument of Section~2. Use Lemma~\ref{measurement} with the fixed site as $R$ and discard the auxiliary space. If $\sigma$ is one of the separable approximants, then
+\[
+  0\le d\sigma\le I,\qquad 0\le d\sigma^\Gamma\le I.
+\]
+Indeed in each product summand the second density matrix and its transpose are bounded above by $I$, and the first marginal averages to $I/d$.
+
+Set $\delta_3=1/8$, $\delta_4=1/24$, $\delta_5=1/2000$. If the approximation error for a pair is at most $\delta_d/d$, the matrices $G=d\rho_{RB_j}^{\mathsf T}$ and $G^\Gamma$ both have spectra in $[-\delta_d,1+\delta_d]$. Transpose and partial transpose preserve the Hilbert--Schmidt norm, which dominates the operator norm. For $d=5$, Proposition~\ref{fifth} gives $G=I/d$. For $d=3,4$ we have
+\[
+    \max(\norm H_{\op},\norm{H^\Gamma}_{\op})
+       \le 1-1/d+\delta_d=19/24 .
+\]
+Proposition~\ref{strict} and Lemma~\ref{cal} give $G=I/d$ in these cases too. In each application the form on the other sites is $A=C\otimes E_{N-2}$. For every exceptional pair the squared error is thus larger than $(\delta_d/d)^2$, and their number is at most
+$(d+1)(1-1/d)d^2/\delta_d^2=L_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stab}]
+First take a symmetric nonzero companion $C$ and put $N=2m$. Whenever $2m-1>L_d$, Proposition~\ref{partners} furnishes a maximally mixed pair in a maximizing vector. Corollary~\ref{gap} gives the exact recurrence
+\begin{equation}\label{recur}
+             \norm{C\otimes E_{2m}}_{\inj}
+                = b_d\norm{C\otimes E_{2m-2}}_{\inj}.
+\end{equation}
+At every earlier step the inequality in the direction $\ge$ holds by the Bell test. As $L_d$ is even, the normalized values are constant from $m=L_d/2$ onward.
+
+For an arbitrary form $D$ with argument spaces $K_1,\ldots,K_d$ let $C$ be the symmetric polarization on $\bigoplus K_i$ of
+\[
+                     C(z,\ldots,z)=d^{d/2}D(z_1,\ldots,z_d).
+\]
+The diagonal norm is $\norm D_{\inj}$ by the arithmetic-geometric mean inequality, with equality by giving the $d$ optimal arguments lengths $1/\sqrt d$. This also computes the full injective norm by symmetry. For even $N$ the same identity holds after tensoring with $E_N$. Indeed $E_N$ is symmetric, so symmetrizing the first factor and tensoring gives exactly the symmetric polarization for $D\otimes E_N$ on $\bigoplus_i(K_i\otimes V^{\otimes N})$. Now take $D=B\otimes E_r$. The case of the zero form is immediate.
+\end{proof}
+
+\begin{proof}[The norm formula in Theorem~\ref{main}]
+Take the scalar companion. The normalized values $a_m=t_{2m}/b_d^m$ are at least one and bounded by Theorem~\ref{stab}. Product testers give $a_{m+k}\ge a_m a_k$. A single value above one would make the subsequence of its multiples unbounded. Hence $a_m=1$ for every $m$.
+
+For odd $n$, the alternating form $E_n$ has an orthonormal maximizing tuple. In fact Gram--Schmidt factors out a scalar of modulus at most one, with equality precisely for orthonormal tuples. For a diagonal tester of $E_{n+1}$ take a Schmidt expansion $x=\sum_{i=1}^d b_i u_i\otimes v_i$ across the last site, with $\sum_i b_i^2=1$ and nonnegative coefficients. The absolute value on this tester is
+\[
+                   d!\left(\prod_i b_i\right)|E_n(u_1,\ldots,u_d)|.
+\]
+If the Schmidt rank is less than $d$ the value is zero. Otherwise this formula follows by expanding the two alternating factors. Equal coefficients $1/\sqrt d$ and an orthonormal maximizing tuple attain the bound $b_dt_n$. Thus $t_{n+1}=b_dt_n$, proving the odd case.
+\end{proof}
+
+\section{Why every maximizer pairs up}\label{rigid}
+
+The following rigidity principle does not require a moment estimate at order $d$.
+
+\begin{theorem}\label{rigidity}
+Fix any $d\ge3$. If $t_{2m}=b_d^m$ for every $m$, all maximizing tuples, even and odd, have the form in Theorem~\ref{main}.
+\end{theorem}
+
+We use two closure properties of unit diagonal maximizers of even powers, which we call optimal vectors in this section. First, a tensor product of two optimal vectors is optimal by the hypothesis. Second, if two sites of an optimal vector have joint state $I/d^2$, then projecting those sites onto any Bell vector and normalizing gives another optimal vector. In fact this is Corollary~\ref{gap}, since contracting against $\bra{\omega_{\bar U}}$ and multiplying by $d$ gives $L(U)$. Permuting the sites has no effect on optimality.
+
+Put $q=d^2-1$. In the real space of Hermitian matrices take $T_0=I$ and traceless $T_1,\ldots,T_q$ orthonormal for the inner product $\tr(AB)/d$. If a $k$-site state $\rho$ has every proper marginal maximally mixed, its expansion is
+\begin{equation}\label{expansion}
+   \rho=d^{-k}\left(I+
+       \sum_{a_1,\ldots,a_k=1}^q
+        c_{a_1\ldots a_k}\, T_{a_1}\otimes\cdots\otimes T_{a_k}\right).
+\end{equation}
+Indeed each coefficient with at least one identity and at least one traceless factor is zero by the marginal on its support. Its correlation strength is
+\[
+             u=\sum c_{a_1\ldots a_k}^2=d^k\tr\rho^2-1 .
+\]
+For $k=2$ this is the number $s$ of Section~2. For $k\ge2$ one has $0\le u\le q$. To see this, trace out the first site. For any positive $Z$ on $\C^d\otimes K$,
+$Z\le d I\otimes\tr_1 Z$. For rank one, expand the vector in the first basis and apply Cauchy--Schwarz to its $d$ summands against a test vector. Summing yields the general inequality. Here it gives $\norm{\rho}_{\op}\le d^{2-k}$ and hence $\tr\rho^2\le d^{2-k}$.
+
+\begin{lemma}\label{join}
+Suppose a set of $k\ge2$ sites of an optimal vector has the state \eqref{expansion} with strength $u$. There exists an optimal vector with a pair of strength exactly
+\[
+                             u^2/q^{k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use two independent copies of the vector. Leave the first site of the set in each copy open, and contract the other $k-1$ pairs of corresponding sites against Bell vectors $\omega_{U_2},\ldots,\omega_{U_k}$. The state on all $2(k-1)$ sites to be contracted is a product of maximally mixed states before any contractions. Consequently each contraction encounters a pair with state $I/d^2$, even after conditioning on all earlier Bell outcomes. The two closure properties show that every normalized result is optimal.
+
+Group $c$ as a real $q$ by $q^{k-1}$ matrix $D$, with the first site as row index. For each contracted pair let
+\[
+       O(U)_{ab}=\bra{\omega_U} T_a\otimes T_b\ket{\omega_U}
+                  =\frac1d\tr(U^*T_aU\, T_b^{\mathsf T}) .
+\]
+This is the matrix of a unitary conjugation and a fixed transpose on the real traceless space, up to transposing its index convention. It is orthogonal. For Haar $U$ its entry moments satisfy
+\begin{equation}\label{adj}
+         \E\,O(U)_{ab} O(U)_{cd}=\delta_{ac}\delta_{bd}/q .
+\end{equation}
+For example this follows by the second unitary moment in \eqref{wg}, with the traceless factors eliminating the one-cycles. Equivalently it is orthogonality of the matrix coefficients of the adjoint representation.
+
+The normalized state on the two open sites has correlation matrix
+\[
+         D\big(O(U_2)\otimes\cdots\otimes O(U_k)\big)D^{\mathsf T}.
+\]
+Indeed in the two copies of \eqref{expansion} each term with just one nonconstant factor vanishes because each Bell vector has maximally mixed marginals. The two constant factors give the normalizing probability $d^{-2(k-1)}$. The remaining contractions give the displayed matrix. Independent Haar choices and \eqref{adj} give mean squared Hilbert--Schmidt norm
+\[
+        \frac{1}{q^{k-1}}\left(\sum_{a,I}D_{aI}^2\right)^2
+        =\frac{u^2}{q^{k-1}} .
+\]
+This real continuous function on the compact connected space $\U(d)^{k-1}$ attains its mean. Choosing such unitaries proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rigidity}]
+No pair can have strength in $(0,q)$. Otherwise Lemma~\ref{join} with $k=2$ repeatedly replaces $u$ by $u^2/q$. This produces strictly positive strengths tending to zero in the same local dimension, contradicting Corollary~\ref{gap}. The gap there is independent of the remaining number of sites.
+
+A pair of strength $q$ is pure and has maximally mixed one-site marginals. It therefore factors off as a Bell vector. The remaining unit vector is optimal because the norm factors and the Bell vector contributes $b_d$. Remove all such pairs. If any sites remain, the residual pure state is different from the maximally mixed state. Take a smallest set whose marginal differs from the maximally mixed state. It has $k\ge3$ sites, since every pair left has strength zero. Its state is of the form \eqref{expansion} with $0<u\le q$. Lemma~\ref{join} gives a pair of strength
+\[
+                        0<u^2/q^{k-1}\le1<q,
+\]
+again a contradiction. This last use of the lemma is essential because the vanishing of two-site correlations alone leaves higher-order coefficients untested.
+
+The collinearity theorem \cite{cr} now gives the full tuple for even powers. Conversely every stated matching attains the norm by multiplication of determinants of unitaries. For odd $n$ take an orthonormal maximizing tuple $(u_i)_{i=1}^d$ and form
+$x=d^{-1/2}\sum_i u_i\otimes e_i$. The Schmidt calculation of Section~4 shows that $x$ is optimal for $E_{n+1}$. Its final site is matched with a single other site. Reading off its $d$ coefficients in the final basis leaves the common pairing on the other sites and an orthonormal basis at the partner. The converse follows by direct evaluation.
+\end{proof}
+
+This proves the equality statement of Theorem~\ref{main}. As one illustration, with four copies no optimizing laboratory can use a coherent superposition of two matchings unless that vector is itself a product along one matching. The proof does not require a prior description of states with many uniform marginals.
+
+\section{Optimal inputs and arbitrary companion channels}
+
+The third leg of a determinant in dimension three may be interpreted as an environment. This gives a channel version of both rigidity and stabilization. For a finite-dimensional quantum channel $\Psi$ put
+\[
+                 \nu_\infty(\Psi)=\max_{\rho}\norm{\Psi(\rho)}_{\op},
+\]
+where $\rho$ ranges over density matrices. Write $\Phi(X)=(\tr(X)I-X^{\mathsf T})/2$ for the qutrit Werner--Holevo channel \cite{wh}.
+
+\begin{corollary}\label{channel}
+For every $\Psi$ and each $r\in\{0,1\}$,
+\[
+               3^m \nu_\infty(\Psi\otimes\Phi^{\otimes(2m+r)})
+\]
+is constant for $m\ge768$. With no auxiliary channel, the value of $\nu_\infty(\Phi^{\otimes(2m+r)})$ is $3^{-m}2^{-r}$ \cite{wang}. For $2m$ uses with $m\ge1$, every maximizing input is a pure product of Bell pairs on a perfect matching. For $2m+1$ uses, the maximizing inputs are those same paired factors on any $2m$ sites, tensored with any state of rank at most two on the remaining site.
+\end{corollary}
+
+\begin{proof}
+Choose an isometric dilation $W$ of $\Psi$. Its coefficients $W_{bc,a}$ give a trilinear form $B(x,y,z)=\sum_{abc} W_{bc,a}x_a y_b z_c$. The output expectation on a unit vector $v$ for pure input $x$ is the squared norm of $(\bra v\otimes I)Wx$, hence the maximum of $|B(x,\bar v,z)|^2$ over unit $z$. Optimizing $v,x$ gives $\nu_\infty(\Psi)=\norm B_{\inj}^2$, since the maximum is attained on pure inputs by convexity. This representation respects tensor products.
+
+For $\Phi$ take $W_{bc,a}=\eps_3(a,b,c)/\sqrt2$. Summing over $c$ gives the channel formula by the contraction of two alternating symbols. Apply Theorem~\ref{stab} to $B$ and use $b_3^2/2^2=1/3$. Theorem~\ref{main} gives the value and all pure maximizing inputs without a companion.
+
+For a mixed maximizing input fix a top output eigenvector $v$. Every eigenvector of the input with positive weight must attain the optimum with this same $v$, by linearity of the expectation. In even degree each input eigenvector is proportional to $\bar v$. In odd degree $\bar v$ has exactly one pure one-site marginal and the other sites have a fixed paired factor. All the input eigenvectors share that factor and have their remaining vector orthogonal to the remaining vector of $\bar v$. This gives the rank bound. Conversely a space of dimension at most two in $\C^3$ has a common orthogonal unit vector. Using it on the unpaired site gives one output test attaining the bound on the whole support.
+\end{proof}
+
+\section{A quadratic estimate near the optimizing set}
+
+The deficit near any perfect matching has a lower bound with constants independent of the number of pairs. Let $\fid_{2m}$ be the set of products of Bell vectors on perfect matchings, including all phases. Distances are Euclidean distances of vectors.
+
+\begin{proposition}\label{stability}
+Under the hypothesis of Theorem~\ref{rigidity}, there is $r_d>0$ such that for every $m\ge1$ and every unit vector $y$ with $r=\dist(y,\fid_{2m})\le r_d$,
+\[
+ 1-\frac{|E_{2m}(y,\ldots,y)|}{b_d^m}
+        \ \ge\ \frac{d(d-2)}{4(d-1)}r^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a nearest product. Local unitaries and site permutations take it to $x=\omega_I^{\otimes m}$, preserving the modulus being estimated and the distance. Identify a pair with a matrix by $Z\mapsto\operatorname{vec}(Z)/\sqrt d$, using the inner product $\tr(Z^*W)/d$. The normalized form $F=E_{2m}/b_d^m$ is a product of polarizations of $\det Z$. In these coordinates $F(x)=1$ and $F$ has norm one.
+
+Write $y=cx+h$ with $\ip{x}{h}=0$. Varying the phase at the minimizer gives $c=1-r^2/2$ real and nonnegative, and $u^2=\norm h^2=1-c^2$. Split $h$ into orthogonal components according to the nonempty set of pairs carrying a traceless matrix, using $\C I$ on all other factors. Components on singleton sets are Hermitian. Indeed the tangent variations $e^{itD}$ at one pair for arbitrary traceless Hermitian $D$ give real orthogonality of $h$ to all $iD$ on that pair.
+
+For a single pair the bilinear form with $d-2$ identity arguments is
+\[
+          (Z,W)\longmapsto
+          \frac{\tr Z\,\tr W-\tr(ZW)}{d(d-1)},
+\]
+as follows from the coefficient of $st$ in $\det(I+s Z+t W)$. It vanishes across the scalar and traceless subspaces. On the traceless subspace it is minus $1/(d-1)$ times $\tr(ZW)/d$. Thus the components with different supports do not interact in $F(x,\ldots,x,h,h)$. A singleton contributes a nonpositive real number. On a support of size $k\ge2$ the bilinear form has norm $(d-1)^{-k}$, by using a Hermitian orthonormal basis on each traceless factor. Hence
+\[
+             \Re F(x,\ldots,x,h,h)\le u^2/(d-1)^2 .
+\]
+The linear term is zero. All terms of degree at least three in $h$ have sum bounded in modulus by $2^d u^3$ since $\norm F_{\inj}=1$. The quadratic term is $O_d(u^2)$, so taking the modulus changes its real-part expansion by $O_d(u^4)$ when $u$ is small. It follows that
+\[
+ |F(y)|\le 1-\left(\frac d2-\frac{\binom d2}{(d-1)^2}\right)u^2+O_d(u^3).
+\]
+The coefficient in parentheses is $d(d-2)/(2(d-1))$. Substituting $u^2=r^2-r^4/4$ proves the estimate uniformly in $m$.
+\end{proof}
+
+The argument is local. A uniform estimate for vectors far from every matching would require additional control. In higher local dimension the classification and this quadratic estimate reduce to the value of the norm. In particular the two-site test \eqref{projection} and Lemma~\ref{measurement} show what would suffice. For fixed $d$ it is enough to prove the strict moment bound of Proposition~\ref{strict} in a neighborhood of the separable two-site states with uniform marginals, away from $G=I/d$. Corollary~\ref{gap} already handles a neighborhood of that point. Compactness then supplies a common error radius for the other states. For five parties Proposition~\ref{fifth} achieves the same conclusion with a weighted linear test. Higher degrees would need a further argument.
+
+\newpage
+\section*{Acknowledgment}
+Zirun Nie set the research goal of pursuing a substantive open problem and encouraged a search in mathematical physics. Astra, the GPT-6-family assistant in OpenAI Codex, selected the problem, developed the integration by parts, moment estimates, polynomial majorant, stabilization and rigidity arguments, checked the literature and wrote the manuscript and the accompanying verification program. Wang's three-party preprint \cite{wang} supplied the starting idea of testing a maximizing tuple on the unitary group. The accompanying program checks the inverse Gram identities, the trace contractions, the signed coefficients in \eqref{slack} and \eqref{fivemom}, and the three integer polynomials used in \eqref{major}. It also tests Bell contractions on small matrices. The proofs for unrestricted tensor powers are given in the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cr}
+D. Carando and J. T. Rodríguez, \href{https://arxiv.org/abs/1810.09373}{Symmetric multilinear forms on Hilbert spaces: where do they attain their norm?}, arXiv:1810.09373, Theorem~1.1.
+
+\bibitem{cs}
+B. Collins and P. Śniady, \href{https://arxiv.org/abs/math-ph/0402073}{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}, \emph{Commun. Math. Phys.} 264 (2006), 773--795. See \href{https://arxiv.org/pdf/math-ph/0402073\#page=5}{Corollary~2.4}.
+
+\bibitem{wang}
+X. Wang, \href{https://github.com/vexpaer/justsomepaper/releases/tag/qutrit-werner-holevo-all-tensor-powers-v1.0.0}{Exact tensor powers of the qutrit determinant and the Werner--Holevo output operator norm}, GitHub preprint, release v1.0.0 (2026), \href{https://github.com/vexpaer/justsomepaper/blob/fc58968/papers/qutrit-werner-holevo-all-tensor-powers/paper.tex}{source at commit \texttt{fc58968}}.
+
+\bibitem{wh}
+R. F. Werner and A. S. Holevo, \href{https://arxiv.org/abs/quant-ph/0203003}{Counterexample to an additivity conjecture for output purity of quantum channels}, arXiv:quant-ph/0203003 (2002).
+
+\bibitem{zch}
+H. Zhu, L. Chen and M. Hayashi, \href{https://arxiv.org/abs/1002.2511}{Additivity and non-additivity of multipartite entanglement measures}, \emph{New J. Phys.} 12 (2010), 083002. See \href{https://arxiv.org/pdf/1002.2511\#page=31}{Proposition~19} and \href{https://arxiv.org/pdf/1002.2511\#page=42}{the final list of questions, item (iv)}.
+\end{thebibliography}
+\end{document}

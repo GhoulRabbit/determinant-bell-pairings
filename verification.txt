@@ -1,0 +1,13 @@
+Rational inverse-Gram entries passed 1272
+All derangement-pair contractions passed 354
+Quartic coefficient bound 23953/8064 plus -345/4256 times s
+Radii and incidence bounds in dimensions three and four passed
+Central numerator [1057218913, 362533383758, 557730565029595, 453503634419060, 2537617930583495, 14394017222878, 135595193693]
+Outer polynomial [1057218913, -3238091548, 45944938545, 1332693040, 30871395, 368172, 1483]
+Outer polynomial [135595193693, -123458600552, 203940642345, 7179368760, 97541295, 610608, 1483]
+Quintic affine bound at 0 4553877056237/336000000
+Quintic affine bound at 5 1041588985776491/76848000000
+Diagonal moment weights times 362880 ['203', '-299/5', '23', '32', '-74/5', '-101/5', '14']
+Joint orbit totals [15120, 50400, 27000, 43200, 16800, 32400, 14400] moment 11311/3024
+Floating-point examples of pairing, divergence and gluing passed 20
+Analytic Haar bounds, optimization and arbitrary powers are proved in the paper.
