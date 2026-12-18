@@ -1,16 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,11 +28,20 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\fid}{\mathcal P}
 \hypersetup{pdftitle={Bell pairings and tensor powers of the determinant},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Bell pairings and tensor powers\\ of the determinant\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Bell pairings and tensor powers of the determinant\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 For the normalized Slater determinant on four or five parties, the optimal squared product overlap on $n$ copies equals $d^{-d\lfloor n/2\rfloor}(d!)^{-(n\bmod 2)}$, where $d$ is the number of parties. Thus pairing the copies accounts for the entire gain over independent tests. We determine all maximizers for three, four and five parties. In even degree each party must use the same perfect matching of the copies into maximally entangled pairs, with the same vectors up to phase. In odd degree a single unpaired copy carries an orthonormal basis. A signed fourth moment estimate on the unitary group and a weighted polynomial bound give the two norm formulas. A separate argument with repeated contractions proves the classification in every dimension in which the pairing formula holds. For all three cases we also show that, in the presence of an arbitrary auxiliary tensor, the normalized norms become constant along each parity after a number of steps independent of the auxiliary dimensions.
