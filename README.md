@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 12 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/determinant-bell-pairings/) · [TeX source](paper.tex)
 
-## What is the regularized geometric measure of the antisymmetric state?
+## Regularized geometric entanglement of the antisymmetric state
+
+What is the regularized geometric measure of the antisymmetric state?
 
 For the d-party pure Slater determinant with d orbitals, the answer for d = 4 and d = 5 is (d/2) log₂ d bits. It also gives the regularized relative entropy of entanglement against fully separable states and the regularized logarithmic generalized robustness. This answers the corresponding rank-one cases of question (iv) of Zhu, Chen and Hayashi.
 
@@ -12,7 +14,9 @@ For d = 3, 4, 5, write n = 2m + r with r = 0 or 1. The maximum squared product o
 
 For any auxiliary d-linear form B the norm of B tensored with 2m + r determinants, divided by (d! / d^(d/2))^m, becomes constant in m for each parity. The starting bound depends only on d. A separate rigidity argument works in any dimension d ≥ 3 under the pairing formula for all even powers. The unconditional results cover d = 3, 4, 5.
 
-## 反对称态的正则化几何纠缠度是多少？多份一起测量时，什么样的乘积向量最优？
+## 反对称态的正则化几何纠缠度
+
+反对称态的正则化几何纠缠度是多少？多份一起测量时，什么样的乘积向量最优？
 
 对四方四轨道、五方五轨道的纯 Slater 行列式态，正则化几何纠缠度分别为 4 比特和 (5/2) log₂ 5 比特。任意份数的最优值都由两两配对给出。我们还刻画了三、四、五方的全部最优解。每个实验室必须采用相同的配对，各对使用相同的最大纠缠向量（可差相位），奇数份时余下一份在各方组成一组标准正交基。这里的四方态与两个四维系统上的混合反对称态分属不同的问题。
 
@@ -28,7 +32,7 @@ The program checks 1,272 entries of the inverse Gram identities, all 354 contrac
 
 Run `python verify.py` with Python 3.10 or later and NumPy. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-Astra, a GPT-6-family assistant in OpenAI Codex, developed the proofs, checked the literature, and wrote the paper and test program. The preprint has not undergone independent peer review or full formal verification.
+Astra, an AI assistant from OpenAI, developed the proofs, checked the literature, and wrote the paper and test program. The model belonged to the GPT-6 family. The preprint has not undergone independent peer review or full formal verification.
 
 PDF SHA-256 `a6d270848307306624a20ed6a63211f0a3503850b50dd31d9cbcce973c1c5bc8`.
 
